@@ -142,8 +142,14 @@ input[type=range]{padding:0;min-height:28px;border:0;background:none;accent-colo
 .li .grow{flex:1}.li b{font-weight:700}
 
 /* tasks */
-.task{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px 10px 8px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .25s,background .2s,border-color .2s;touch-action:pan-y}
+.task{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;padding:8px 10px 8px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .25s,background .2s,border-color .2s;touch-action:pan-y}
 .task.over{border-color:var(--acc)}.task.dragging{opacity:.4}
+.tdel{width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--dim);display:grid;place-items:center;cursor:pointer;transition:color .2s,background .2s}
+.tdel:hover,.tdel:focus-visible{color:#fda4af;background:rgba(251,113,133,.12)}
+.task.swipedel{background:rgba(251,113,133,.18);border-color:rgba(251,113,133,.45)}
+.task.out{animation:outx .32s ease-in forwards}@keyframes outx{to{opacity:0;transform:translateX(-40px) scale(.96)}}
+.toast.undo{top:auto;bottom:28px;pointer-events:auto;animation:toast 5s both;padding-right:8px}
+.toast.undo button{min-height:36px;padding:0 14px;border-radius:99px;border:0;background:var(--glass2);color:var(--acc);font-weight:800;cursor:pointer}
 .task.swiping{background:color-mix(in srgb,var(--ok) 16%,transparent)}
 .grip{cursor:grab;color:var(--dim);width:22px;display:grid;place-items:center}
 .chk{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -156,7 +162,7 @@ input[type=range]{padding:0;min-height:28px;border:0;background:none;accent-colo
 .sub{display:flex;align-items:center;gap:2px;font-size:14px}.sub .chk{width:34px;height:34px}.sub .box{width:20px;height:20px;border-radius:6px}
 .sub.on span{text-decoration:line-through;color:var(--dim)}
 .stats5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.st{padding:14px 16px}.st b{display:block;font:600 26px Sora;font-variant-numeric:tabular-nums}.st span{font-size:12.5px;color:var(--mute);font-weight:700}
+.st{padding:14px 16px}.st b{display:block;font:600 26px Sora;font-variant-numeric:tabular-nums}.st>span{font-size:12.5px;color:var(--mute);font-weight:700}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .wcol{padding:12px;min-height:240px;display:flex;flex-direction:column;gap:8px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .wcol.today{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
@@ -352,6 +358,8 @@ input[type=range]{padding:0;min-height:28px;border:0;background:none;accent-colo
  .modal{place-items:end center;padding:0}.sheet{border-radius:26px 26px 0 0;width:100%;max-height:88vh;padding-bottom:30px}
  .more{display:grid}
  .cal.big button{min-height:52px;padding:5px}
+ .task{grid-template-columns:auto minmax(0,1fr) auto auto;padding-left:2px}.task>:first-child{display:none}
+ .toast.undo{bottom:166px}
 }
 @media (max-width:480px){.kv{font-size:24px}.qa{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qa a{padding:10px 2px;font-size:11px}.qa a .ki{width:36px;height:36px}.f2{grid-template-columns:minmax(0,1fr)}.hab{grid-template-columns:auto minmax(0,1fr)}.hab>.ring{display:none}.card{padding:16px}.tpl{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -624,6 +632,7 @@ function taskRow(t,drag=true){const sd=t.subs.filter(s=>s.done).length,op=U.open
  <button class="chk" data-act="tTog" data-id="${t.id}" aria-label="${t.done?'Bajarilmagan deb belgilash':'Bajarildi deb belgilash'}"><span class="box">${t.done?ic('check',15):''}</span></button>
  <div><button class="tt" data-act="tOpen" data-id="${t.id}">${esc(t.t)}</button><div class="meta">${t.due?`${ic('clock',13)}${esc(t.due)}`:''}<span class="tag ${t.pri}">${PRI[t.pri]}</span><span class="tag">${esc(t.cat)}</span>${t.subs.length?`<span>${sd}/${t.subs.length} kichik vazifa</span>`:''}</div></div>
  <span class="tag" style="color:#fcd34d">+${S.set.rw[t.pri]}</span>
+ <button class="tdel" data-act="tDel" data-id="${t.id}" aria-label="Vazifani oʻchirish" title="Oʻchirish">${ic('trash',17)}</button>
  ${op?`<div class="tdet">${t.desc?`<p class="muted sm">${esc(t.desc)}</p>`:''}${t.subs.map((s,i)=>`<div class="sub${s.done?' on':''}"><button class="chk${s.done?' on':''}" data-act="sTog" data-id="${t.id}" data-i="${i}" aria-label="Kichik vazifani belgilash"><span class="box">${s.done?ic('check',12):''}</span></button><span>${esc(s.t)}</span></div>`).join('')}<div class="row"><button class="btn ghost sm" data-act="tDel" data-id="${t.id}">${ic('trash',16)}Vazifani oʻchirish</button></div></div>`:''}
  </div>`}
 
@@ -675,7 +684,7 @@ V.planner=()=>{
  const sd=scope.filter(t=>t.done).length,sp=scope.length?Math.round(sd/scope.length*100):0;
  const marks={};S.tasks.forEach(t=>marks[t.date]=(marks[t.date]||0)+1);
  let body;
- if(U.plan==='day')body=`<section class="glass card"><div class="ch"><h2>${dLabel(U.pd)}: roʻyxat</h2><span class="muted sm">${pct}% bajarildi</span></div>${meter(pct/100)}<div class="list" style="margin-top:14px">${td.map(t=>taskRow(t)).join('')||`<p class="muted">Bu kunda vazifa yoʻq. <button class="btn ghost" data-act="addTask">Qoʻshish</button></p>`}</div><p class="hint">Tartiblash uchun tutqichdan suring · telefonda vazifani oʻngga sursangiz bajariladi · tafsilot uchun nomiga bosing</p></section>`;
+ if(U.plan==='day')body=`<section class="glass card"><div class="ch"><h2>${dLabel(U.pd)}: roʻyxat</h2><div class="row" style="gap:6px"><span class="muted sm">${pct}% bajarildi</span>${dn?`<button class="btn ghost sm" data-act="clearDone">${ic('trash',16)}Tozalash</button>`:''}</div></div>${meter(pct/100)}<div class="list" style="margin-top:14px">${td.map(t=>taskRow(t)).join('')||`<p class="muted">Bu kunda vazifa yoʻq. <button class="btn ghost" data-act="addTask">Qoʻshish</button></p>`}</div><p class="hint">Tartiblash uchun tutqichdan suring · telefonda oʻngga sursangiz bajariladi, chapga sursangiz oʻchadi · tafsilot uchun nomiga bosing</p></section>`;
  else if(U.plan==='week')body=`<div class="week">${wd.map(d=>`<div class="wcol${d===T?' today':''}" data-d="${d}"><h3>${dShort(d)}<b>${parse(d).getDate()}</b></h3>${tasksOn(d).map(t=>`<span class="wchip task p-${t.pri}${t.done?' d':''}" draggable="true" data-id="${t.id}">${esc(t.t)}</span>`).join('')}<button class="btn ghost sm" data-act="addTask" data-d="${d}" style="margin-top:auto">${ic('plus',16)}Qoʻshish</button></div>`).join('')}</div><p class="hint">Vazifani boshqa kunga surib, sanasini oʻzgartiring.</p>`;
  else body=`<section class="glass card">${cal(pd,marks,U.pd,'pickDay',true)}<p class="hint">Roʻyxatini ochish uchun kunni tanlang.</p></section>`;
  return `<div class="row between wrap" style="margin-bottom:16px">
@@ -878,6 +887,10 @@ const habitForm=()=>modal(`<form data-form="habit">${head('Yangi odat')}<label c
 const rewardForm=()=>modal(`<form data-form="reward">${head('Oʻz mukofotingiz')}<label class="f"><span>Mukofot</span><input name="name" required placeholder="masalan: sevimli taomga buyurtma"></label><div class="f2"><label class="f"><span>Narxi (tanga)</span><input type="number" name="cost" min="1" value="100" required></label><label class="f"><span>Belgi</span><select name="ic">${opts([['gift','Sovgʻa'],['tv','Ekran'],['film','Kino'],['game','Oʻyin'],['bag','Xarid'],['coffee','Qahva'],['moon','Dam olish']],'gift')}</select></label></div><button class="btn pri lg" style="width:100%">Doʻkonga qoʻshish</button></form>`);
 
 /* ---------- actions ---------- */
+let UNDO=null;
+function delTasks(ids){if(!ids.length)return;const rm=[];ids.forEach(id=>{const i=S.tasks.findIndex(x=>x.id===id);if(i>=0)rm.push({i,t:S.tasks[i]})});
+ const go=()=>{S.tasks=S.tasks.filter(x=>!ids.includes(x.id));UNDO=rm;save();render();$$('.toast.undo').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast glass undo';t.innerHTML=`${ic('trash',18)}${rm.length>1?`${rm.length} ta vazifa oʻchirildi`:'Vazifa oʻchirildi'}<button data-act="undo">Bekor qilish</button>`;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)};
+ const els=ids.map(id=>$(`.task[data-id="${id}"]`)).filter(Boolean);if(els.length&&!RM){els.forEach(e=>e.classList.add('out'));setTimeout(go,300)}else go()}
 function toggleTask(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;U.just=t.done?id:null;const rw=S.set.rw[t.pri];
  if(t.done){t.subs.forEach(s=>s.done=true);earn(rw,'Vazifa · '+t.t);const td=tasksOn(t.date);if(t.date===T&&td.every(x=>x.done)&&S.bonusDay!==T){S.bonusDay=T;setTimeout(()=>earn(S.set.rw.all,'Kunlik vazifalar toʻliq bajarildi'),900)}}else unearn(rw,'Vazifa · '+t.t);save();render()}
 const A={
@@ -885,7 +898,9 @@ const A={
  tTog:e=>{const t=S.tasks.find(x=>x.id===e.dataset.id);if(t&&!t.done){burst(e);lastEl=e}toggleTask(e.dataset.id)},
  tOpen:e=>{U.open[e.dataset.id]=!U.open[e.dataset.id];render()},
  sTog:e=>{const t=S.tasks.find(x=>x.id===e.dataset.id);const s=t.subs[+e.dataset.i];s.done=!s.done;save();render()},
- tDel:e=>{S.tasks=S.tasks.filter(x=>x.id!==e.dataset.id);save();render()},
+ tDel:e=>delTasks([e.dataset.id]),
+ clearDone:()=>delTasks(tasksOn(U.pd).filter(t=>t.done).map(t=>t.id)),
+ undo:()=>{if(!UNDO)return;UNDO.sort((a,b)=>a.i-b.i).forEach(u=>S.tasks.splice(Math.min(u.i,S.tasks.length),0,u.t));UNDO=null;$$('.toast.undo').forEach(x=>x.remove());save();render()},
  addTask:e=>taskForm(e.dataset.d),
  pNav:e=>{const n=+e.dataset.n,d=parse(U.pd);if(!n)U.pd=T;else if(U.plan==='day')U.pd=iso(addD(d,n));else if(U.plan==='week')U.pd=iso(addD(d,7*n));else U.pd=iso(new Date(d.getFullYear(),d.getMonth()+n,1));render()},
  pView:e=>{U.plan=e.dataset.v;render()},
@@ -947,9 +962,9 @@ document.addEventListener('input',e=>{const el=e.target;
 
 /* swipe right to complete (touch) */
 let sw=null;
-document.addEventListener('touchstart',e=>{const t=e.target.closest('.task');if(!t||e.target.closest('button,input,.tdet'))return;sw={el:t,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,lock:false}},{passive:true});
-document.addEventListener('touchmove',e=>{if(!sw)return;const dx=e.touches[0].clientX-sw.x,dy=e.touches[0].clientY-sw.y;if(!sw.lock){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){sw=null;return}if(Math.abs(dx)>8)sw.lock=true}if(!sw.lock)return;sw.dx=dx;sw.el.style.transform=`translateX(${Math.max(-10,Math.min(130,dx))}px)`;sw.el.classList.toggle('swiping',dx>80)},{passive:true});
-document.addEventListener('touchend',()=>{if(!sw)return;const{el,dx}=sw;el.style.transform='';el.classList.remove('swiping');sw=null;if(dx>80){const t=S.tasks.find(x=>x.id===el.dataset.id);if(t&&!t.done){burst(el.querySelector('.chk'));lastEl=el.querySelector('.chk')}toggleTask(el.dataset.id)}});
+document.addEventListener('touchstart',e=>{const t=e.target.closest('.task');if(!t||e.target.closest('.chk,.tdel,.grip,input,.tdet'))return;sw={el:t,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,lock:false}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!sw)return;const dx=e.touches[0].clientX-sw.x,dy=e.touches[0].clientY-sw.y;if(!sw.lock){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){sw=null;return}if(Math.abs(dx)>8)sw.lock=true}if(!sw.lock)return;sw.dx=dx;sw.el.style.transform=`translateX(${Math.max(-130,Math.min(130,dx))}px)`;sw.el.classList.toggle('swiping',dx>80);sw.el.classList.toggle('swipedel',dx<-80)},{passive:true});
+document.addEventListener('touchend',()=>{if(!sw)return;const{el,dx}=sw;el.style.transform='';el.classList.remove('swiping','swipedel');sw=null;if(dx<-80){delTasks([el.dataset.id]);return}if(dx>80){const t=S.tasks.find(x=>x.id===el.dataset.id);if(t&&!t.done){burst(el.querySelector('.chk'));lastEl=el.querySelector('.chk')}toggleTask(el.dataset.id)}});
 /* drag and drop */
 let dragId=null;
 document.addEventListener('dragstart',e=>{const t=e.target.closest&&e.target.closest('.task');if(!t)return;dragId=t.dataset.id;t.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(err){}});
