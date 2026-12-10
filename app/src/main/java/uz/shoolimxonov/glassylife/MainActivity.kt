@@ -8,6 +8,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.view.WindowInsets
+import android.webkit.WebResourceRequest
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.window.OnBackInvokedDispatcher
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -23,9 +28,6 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.parseColor("#070B1A")
-        window.navigationBarColor = Color.parseColor("#05070F")
-
         web = WebView(this)
         web.setBackgroundColor(Color.parseColor("#060A17"))
         val s = web.settings
@@ -37,8 +39,39 @@ class MainActivity : Activity() {
         s.textZoom = 100
         s.mediaPlaybackRequiresUserGesture = false
         web.addJavascriptInterface(Bridge(this), "Glassy")
+        // Tashqi havolalar (maxfiylik siyosati) brauzerda ochiladi
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
+                val u = req.url
+                if (u.scheme == "http" || u.scheme == "https") {
+                    try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (e: Exception) { }
+                    return true
+                }
+                return false
+            }
+        }
         web.loadUrl("file:///android_asset/index.html")
-        setContentView(web)
+
+        // Android 15+ edge-to-edge: kontent status va navigatsiya panellari ostida qolmasin
+        val root = FrameLayout(this)
+        root.setBackgroundColor(Color.parseColor("#060A17"))
+        root.addView(web, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        root.setOnApplyWindowInsetsListener { v, insets ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val b = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                val ime = insets.getInsets(WindowInsets.Type.ime())
+                v.setPadding(b.left, b.top, b.right, maxOf(b.bottom, ime.bottom))
+            }
+            insets
+        }
+        setContentView(root)
+
+        // Android 13+ (predictive back)
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) {
+                if (web.canGoBack()) web.goBack() else finish()
+            }
+        }
     }
 
     override fun onResume() {
