@@ -6,6 +6,7 @@ on:
       - 'dist/**'
       - '**.md'
       - 'play-store/**'
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:

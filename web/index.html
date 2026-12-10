@@ -316,6 +316,7 @@ input[type=range]{padding:0;min-height:28px;border:0;background:none;accent-colo
 .btn.pri{background-size:200% 100%;background-image:linear-gradient(110deg,var(--acc),var(--acc2) 50%,var(--acc));transition:background-position .6s,transform .15s,box-shadow .2s}
 .btn.pri:hover{background-position:100% 0}
 .logo{animation:spinl 12s linear infinite}@keyframes spinl{to{filter:hue-rotate(360deg)}}
+.ihint{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:12px;align-items:flex-start;padding:14px 10px 14px 16px;background:linear-gradient(160deg,rgba(30,40,78,.92),rgba(10,15,34,.95));animation:pop .5s both}
 /* overlays */
 .modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(3,6,15,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
 .modal.open{display:grid;animation:fade .2s}
@@ -335,15 +336,15 @@ input[type=range]{padding:0;min-height:28px;border:0;background:none;accent-colo
 @media (max-width:1000px){.g2,.g3,.ws{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
  .app{display:block}.side{display:none}
- .main{padding:14px 14px 120px}
- .top{position:sticky;top:0;z-index:20;margin:-14px -14px 16px;padding:12px 14px;background:rgba(6,10,23,.6);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--line)}
+ .main{padding:14px 14px calc(120px + env(safe-area-inset-bottom))}
+ .top{position:sticky;top:0;z-index:20;margin:-14px -14px 16px;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 12px calc(14px + env(safe-area-inset-left));background:rgba(6,10,23,.6);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--line)}
  .top .mlogo{display:block;width:30px;height:30px;border-radius:10px}
  .top .ttl{font-size:17px;color:var(--ink)}
  .top .clock{display:none}
- .bnav{display:grid;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;height:68px;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;border-radius:26px;background:linear-gradient(160deg,rgba(30,40,78,.75),rgba(10,15,34,.82))}
+ .bnav{display:grid;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;height:68px;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;border-radius:26px;background:linear-gradient(160deg,rgba(30,40,78,.75),rgba(10,15,34,.82))}
  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--mute);text-decoration:none;border-radius:20px;transition:.2s}
  .bnav a.on{color:var(--ink);background:color-mix(in srgb,var(--acc) 16%,transparent)}.bnav a.on .ic{color:var(--acc)}
- .fab{display:grid;place-items:center;position:fixed;right:20px;bottom:96px;width:58px;height:58px;border-radius:20px;border:0;color:#04111c;cursor:pointer;z-index:41;background:linear-gradient(135deg,var(--acc),var(--vi));box-shadow:0 14px 30px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
+ .fab{display:grid;place-items:center;position:fixed;right:20px;bottom:calc(96px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;border:0;color:#04111c;cursor:pointer;z-index:41;background:linear-gradient(135deg,var(--acc),var(--vi));box-shadow:0 14px 30px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
  .hero{grid-template-columns:minmax(0,1fr);text-align:left}.hero-r{order:-1;flex-direction:row;gap:16px}.hero-r .legend{flex-direction:column;gap:4px}
  .qa{grid-template-columns:repeat(4,minmax(0,1fr))}
  .stats5{grid-template-columns:repeat(2,minmax(0,1fr))}.stats5 .st:last-child{grid-column:1/-1}
@@ -471,6 +472,7 @@ bold:'<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
 list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
 heading:'<path d="M6 4v16M18 4v16M6 12h12"/>',
 todo:'<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m4.5 8 1 1 2-2M12 8h9M3 16h6M12 16h9"/>',
+share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/>',
 grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'
 };
 const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
@@ -549,8 +551,8 @@ function seedClean(){const c=seed(),d=T,t=(x,p,due)=>({id:uid(),t:x,pri:p,cat:'S
  Object.assign(c,{coins:0,earned:0,streak:0,best:0,doneTotal:0,early:false,onb:false,reminders:[],hist:[],tx:[],pages:[c.pages[0]],
   tasks:[t('Glassy Life bilan tanishish','s','09:00'),t('Bugungi 3 ta asosiy ishni yozish','s','09:30'),t('Birinchi fokus sessiyasini boshlash','m','10:00')]});
  c.set.name='';c.set.perm='none';c.habits.forEach(h=>h.days=[]);return c}
-const fresh0=()=>(window.Glassy?seedClean():seed());
-if(!S||S.v!==1||(!S.touched&&S.seedDay!==T&&!window.Glassy))S=fresh0();
+const fresh0=()=>((window.Glassy||window.GL_PWA)?seedClean():seed());
+if(!S||S.v!==1||(!S.touched&&S.seedDay!==T&&!(window.Glassy||window.GL_PWA)))S=fresh0();
 let svT;const save=()=>{S.touched=true;clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},200)};
 
 /* sample device usage — shown only in the "granted" preview state */
@@ -564,6 +566,7 @@ const SAMPLE=(()=>{const hourly=[0,0,0,0,0,0,2,14,22,10,8,12,26,18,9,11,15,20,24
  return {hourly,unl,today,week,weekUnl,month,apps,other,unlocks:weekUnl[6],notifs:142,notifsY:158};})();
 let WB=SAMPLE,MC=null;
 const NB=(()=>{try{return !!(window.Glassy&&window.Glassy.ready())}catch(e){return false}})();
+const PWA=!!window.GL_PWA,APP=NB||PWA;
 const APAL=['#38bdf8','#fb7185','#c084fc','#60a5fa','#e2e8f0','#34d399','#fbbf24','#f472b6'];
 function rd(i){try{return JSON.parse(window.Glassy.stats(i))}catch(e){return {err:'x'}}}
 function loadReal(){if(!NB)return;let ok=false;try{ok=window.Glassy.hasPerm()}catch(e){}
@@ -663,8 +666,8 @@ V.home=()=>{
   ${kpi('flame','Joriy seriya',`${cnt(S.streak)}<small> kun</small>`,`Rekord ${S.best} kun · bonusgacha ${7-S.streak%7} kun`,'#rewards')}
   ${kpi('coin','Jami tangalar',cnt(S.coins),`${fmtN(S.earned)} jami · bugun +${todayEarn()}`,'#rewards')}
   ${kpi('focus','Bugungi fokus',fmtMinH(fm),meter(fm/S.set.focusTarget),'#focus')}
-  ${kpi('phone','Bugungi ekran vaqti',wbOK()?fmtMinH(WB.today):'—',wbOK()?`${smp()} limit ${fmtMin(S.set.screenLimit)}`:'<span style="color:var(--acc)">Ruxsat bering →</span>','#stats')}
-  ${kpi('unlock','Telefon ochilishi',wbOK()?cnt(WB.unlocks):'—',wbOK()?`${smp()} maqsad < ${S.set.unlockGoal}`:'Ruxsat kerak','#stats')}
+  ${PWA?kpi('bell','Eslatmalar',cnt(S.reminders.filter(r=>!r.done&&r.date>=T).length),'kutilmoqda','#reminders'):kpi('phone','Bugungi ekran vaqti',wbOK()?fmtMinH(WB.today):'—',wbOK()?`${smp()} limit ${fmtMin(S.set.screenLimit)}`:'<span style="color:var(--acc)">Ruxsat bering →</span>','#stats')}
+  ${PWA?kpi('trophy','Daraja',cnt(level().lv),`${level().cur} / ${level().need} XP`,'#rewards'):kpi('unlock','Telefon ochilishi',wbOK()?cnt(WB.unlocks):'—',wbOK()?`${smp()} maqsad < ${S.set.unlockGoal}`:'Ruxsat kerak','#stats')}
   ${kpi('sprout','Bugungi odatlar',`${hd}<small> / ${S.habits.length}</small>`,meter(S.habits.length?hd/S.habits.length:0),'#habits')}
  </div>
  <div class="g2">
@@ -673,7 +676,7 @@ V.home=()=>{
  </div>
  <div class="g2">
   <section class="glass card"><h2>Tezkor kirish</h2><div class="qa">
-   ${[['plan','Reja','#planner'],['focus','Fokus','#focus'],['bell','Eslatmalar','#reminders'],['flame','Odatlar','#habits'],['gift','Mukofotlar','#rewards'],['doc','Qaydlar','#workspace'],['stats','Statistika','#stats'],['user','Profil','#profile']].map(q=>`<a href="${q[2]}"><span class="ki">${ic(q[0],20)}</span>${q[1]}</a>`).join('')}
+   ${[['plan','Reja','#planner'],['focus','Fokus','#focus'],['bell','Eslatmalar','#reminders'],['flame','Odatlar','#habits'],['gift','Mukofotlar','#rewards'],['doc','Qaydlar','#workspace'],['stats','Statistika','#stats'],['user','Profil','#profile']].filter(q=>!(PWA&&q[2]==='#stats')).map(q=>`<a href="${q[2]}"><span class="ki">${ic(q[0],20)}</span>${q[1]}</a>`).join('')}
   </div></section>
   <section class="glass card"><div class="ch"><h2>Yaqinda</h2><a href="#reminders">Barcha eslatmalar</a></div><div class="list">${up.map(r=>`<div class="li"><span class="ki">${ic('bell',16)}</span><div class="grow"><b>${esc(r.t)}</b><div class="meta">${dLabel(r.date)} · ${esc(r.time)}</div></div><span class="tag ${r.pri}">${PRI[r.pri]}</span></div>`).join('')||'<p class="muted">Rejada hech narsa yoʻq.</p>'}</div></section>
  </div>`};
@@ -730,7 +733,7 @@ V.reminders=()=>{const now=hhmm();
  <div class="col">
   <section class="glass card"><div class="ch"><button class="btn icon ghost" data-act="remM" data-n="-1" aria-label="Oldingi oy">${ic('chevl')}</button><h2>${fMonY(U.remM)}</h2><button class="btn icon ghost" data-act="remM" data-n="1" aria-label="Keyingi oy">${ic('chev')}</button></div>${cal(U.remM,marks,U.remSel,'remDay')}</section>
   <section class="glass card"><h2>Kategoriyalar</h2><div class="row wrap">${Object.entries(cats).map(([c,n])=>`<span class="tag">${esc(c)} · ${n}</span>`).join('')}</div></section>
-  ${NB?`<section class="glass card"><h2>Bildirishnomalar</h2><p class="muted">Eslatmalar hozircha ilova ichida koʻrinadi. Telefonga bildirishnoma yuborish keyingi versiyada qoʻshiladi.</p></section>`:''}${NB?'':`<section class="glass card"><h2>Bildirishnoma sozlamalari</h2>${tog('push','Push bildirishnomalar','Qulf ekranida banner')}${tog('sound','Ovoz','Eslatma kelganda yumshoq signal')}${tog('early','10 daqiqa oldin eslatish','Vaqtidan oldin qoʻshimcha ogohlantirish')}${tog('quiet','Sokin soatlar','22:00–07:00 jim, muhimlaridan tashqari')}${tog('digest','Ertalabki xulosa','Soat 08:00 da kun sharhi')}</section>`}
+  ${APP?`<section class="glass card"><h2>Bildirishnomalar</h2><p class="muted">Eslatmalar hozircha ilova ichida koʻrinadi. Telefonga bildirishnoma yuborish keyingi versiyada qoʻshiladi.</p></section>`:''}${APP?'':`<section class="glass card"><h2>Bildirishnoma sozlamalari</h2>${tog('push','Push bildirishnomalar','Qulf ekranida banner')}${tog('sound','Ovoz','Eslatma kelganda yumshoq signal')}${tog('early','10 daqiqa oldin eslatish','Vaqtidan oldin qoʻshimcha ogohlantirish')}${tog('quiet','Sokin soatlar','22:00–07:00 jim, muhimlaridan tashqari')}${tog('digest','Ertalabki xulosa','Soat 08:00 da kun sharhi')}</section>`}
  </div></div>`};
 
 V.habits=()=>{const wk=last7(),hd=habitsDone(T),best=Math.max(0,...S.habits.map(hStreak));
@@ -788,7 +791,7 @@ V.workspace=()=>{let p=S.pages.find(x=>x.id===U.wsPage)||S.pages[0];if(!p){S.pag
  </section></div>`};
 const TPL={'Uchrashuv qaydlari':'<h2>Kun tartibi</h2><ul><li>Mavzu</li></ul><h2>Qaydlar</h2><p>…</p><h2>Topshiriqlar</h2><div class="todo"><input type="checkbox"> Nazorat qilish</div>','Haftalik tahlil':'<h2>Yutuqlar</h2><ul><li>…</li></ul><h2>Nima sekinlashtirdi</h2><p>…</p><h2>Keyingi haftaning 3 asosiy ishi</h2><div class="todo"><input type="checkbox"> </div><div class="todo"><input type="checkbox"> </div><div class="todo"><input type="checkbox"> </div>','Oʻqish kundaligi':'<h2>Kitob</h2><p>Nomi, muallifi</p><h2>Asosiy gʻoyalar</h2><ul><li>…</li></ul><h2>Yoqqan iqtiboslar</h2><p>…</p>','Loyiha rejasi':'<h2>Maqsad</h2><p>…</p><h2>Bosqichlar</h2><div class="todo"><input type="checkbox"> 1-bosqich</div><div class="todo"><input type="checkbox"> 2-bosqich</div><h2>Xavflar</h2><ul><li>…</li></ul>','Kundalik':'<h2>Minnatdorman</h2><ul><li>…</li></ul><h2>Bugun qilmoqchiman</h2><p>…</p><h2>Kechki xulosa</h2><p>…</p>','Vazifalar roʻyxati':'<div class="todo"><input type="checkbox"> Birinchi ish</div><div class="todo"><input type="checkbox"> Ikkinchi ish</div>'};
 
-V.stats=()=>{const st=S.set.perm,R=U.wbr;if(NB)U.plat='android';
+V.stats=()=>{if(PWA)return `<section class="glass card" style="text-align:center;padding:48px 24px"><span class="ki" style="margin:0 auto 14px;width:56px;height:56px;border-radius:18px;display:grid">${ic('phone',26)}</span><h2 style="font-size:22px">iPhone'da ekran vaqti</h2><p class="muted" style="max-width:52ch;margin:10px auto 0">iOS veb-ilovalarga foydalanish statistikasini bermaydi. Ekran vaqtingizni iPhone'ning Sozlamalar → Ekran vaqti boʻlimida koʻrishingiz mumkin. Vazifalar, fokus, odatlar va mukofotlar toʻliq ishlaydi.</p></section>`;const st=S.set.perm,R=U.wbr;if(NB)U.plat='android';
  const states=NB?'':`<div class="states"><b>Koʻrinish holati</b><div class="seg">${[['none','Ruxsat kerak'],['loading','Yuklanmoqda'],['unavailable','Mavjud emas'],['sample','Ruxsat berilgan']].map(s=>`<button data-act="perm" data-v="${s[0]}" class="${st===s[0]?'on':''}">${s[1]}</button>`).join('')}</div><span class="dim">Nativ integratsiya uchun dizayn holatlari.</span></div>`;
  if(st==='none')return states+`<section class="glass perm"><div><span class="tag s">${ic('shield',13)}Faqat shu qurilmada</span><h1 style="margin:12px 0 10px">Ekran vaqtingiz qayerga ketayotganini koʻring</h1><p class="lead">Glassy Life telefoningizning oʻz foydalanish statistikasini oʻqiydi. Hech narsa internetga yuborilmaydi, ruxsatni istalgan vaqt oʻchirishingiz mumkin.</p>
   ${NB?'':`<div class="seg" style="margin-top:18px">${[['android','Android'],['ios','iPhone']].map(p=>`<button data-act="plat" data-v="${p[0]}" class="${U.plat===p[0]?'on':''}">${p[1]}</button>`).join('')}</div>`}
@@ -835,22 +838,22 @@ V.profile=()=>{const s=S.set,L=level(),tg=(p,l,d)=>`<label class="set"><span>${l
   <section class="glass card"><h2>Fokus sozlamalari</h2><label class="set"><span>Standart taymer<small>Fokus ochilganda ishlatiladi</small></span><select data-set="set.pomo" style="width:auto">${[['25/5','25 / 5 Pomodoro'],['50/10','50 / 10 Pomodoro'],['custom','Erkin']].map(o=>`<option value="${o[0]}" ${s.pomo===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>${tg('set.autoBreak','Tanaffusni avtomatik boshlash','Fokus tugagach tanaffus taymeri ishga tushadi')}${tg('set.ambient','Fon animatsiyasi','Taymer atrofida jonli nur va zarrachalar')}</section>
   <section class="glass card"><h2>Tangalar va mukofotlar</h2><p class="muted sm" style="margin:-6px 0 14px">Har bir harakat uchun beriladigan tangalar.</p><div class="f2">${[['s','Kichik vazifa'],['m','Oʻrta vazifa'],['i','Muhim vazifa'],['all','Barcha kunlik vazifalar bonusi'],['focus','Fokus sessiyasi'],['habit','Odat bajarildi'],['streak','7 kunlik seriya']].map(r=>`<label class="f"><span>${r[1]}</span><input type="number" min="0" max="1000" value="${s.rw[r[0]]}" data-set="set.rw.${r[0]}" data-num></label>`).join('')}</div></section>
  </div><div class="col">
-  ${NB?'':`<section class="glass card"><h2>Bildirishnomalar</h2>${tg('set.notif.push','Push bildirishnomalar','Eslatma va sessiya xabarlari')}${tg('set.notif.sound','Ovoz','Yumshoq signal')}${tg('set.notif.quiet','Sokin soatlar','22:00–07:00')}${tg('set.notif.digest','Ertalabki xulosa','Soat 08:00 da')}</section>`}
+  ${APP?'':`<section class="glass card"><h2>Bildirishnomalar</h2>${tg('set.notif.push','Push bildirishnomalar','Eslatma va sessiya xabarlari')}${tg('set.notif.sound','Ovoz','Yumshoq signal')}${tg('set.notif.quiet','Sokin soatlar','22:00–07:00')}${tg('set.notif.digest','Ertalabki xulosa','Soat 08:00 da')}</section>`}
   <section class="glass card"><h2>Rang mavzusi</h2><p class="muted sm" style="margin:-6px 0 14px">Halqalar, grafiklar va tugmalar uchun asosiy rang.</p><div class="sw8">${Object.entries(ACC).map(([k,g])=>`<button class="swatch${s.accent===k?' on':''}" style="background:${g}" data-act="accent" data-v="${k}" aria-label="${k} rang"></button>`).join('')}</div></section>
-  <section class="glass card"><h2>Maʼlumotlarga ruxsatlar</h2>
+  ${PWA?'':`<section class="glass card"><h2>Maʼlumotlarga ruxsatlar</h2>
    <div class="set"><span>Foydalanish ruxsati<small>Ekran vaqti, ochilishlar, ilovalar</small></span><a class="tag ${permT[1]}" href="#stats" style="text-decoration:none">${permT[0]}</a></div>
-   ${NB?'':`<div class="set"><span>Bildirishnomalar<small>Eslatmalarni yetkazish uchun</small></span><span class="tag ok">Ruxsat berilgan (namuna)</span></div>
-   <div class="set"><span>Taqvim<small>Tadbirlarni rejada koʻrsatish</small></span><span class="tag">Ulanmagan</span></div>`}</section>
-  ${NB?`<section class="glass card"><h2>Maxfiylik</h2><p class="muted">Barcha maʼlumotlaringiz faqat shu telefonda saqlanadi. Glassy Life hech qanday maʼlumotni internetga yubormaydi, reklama va analitika yoʻq.</p><div class="set" style="margin-top:10px"><span>Maxfiylik siyosati<small>Toʻliq matn</small></span><a class="btn" href="https://github.com/tohirxon02-lab/glassy-life/blob/main/PRIVACY.md">Ochish</a></div><div class="set"><span>Barcha maʼlumotlarni oʻchirish<small>Vazifalar, odatlar, tangalar va qaydlar butunlay oʻchadi</small></span><button class="btn" data-act="resetAsk" style="color:#fda4af">Oʻchirish</button></div></section>`:`<section class="glass card"><h2>Maxfiylik</h2>${tg('set.privacy.local','Maʼlumotlar faqat shu qurilmada','Bulutga sinxronlanmaydi')}${tg('set.privacy.analytics','Anonim statistikani yuborish','Ilovani yaxshilashga yordam beradi')}${tg('set.privacy.blur','Ilovalar roʻyxatida raqamlarni yashirish','Fonda turganda statistikani xiralashtirish')}<div class="set"><span>Namuna maʼlumotlarni tiklash<small>Namunaviy vazifalar, tangalar va qaydlarni qaytarish</small></span><button class="btn" data-act="resetAsk">Tiklash</button></div></section>`}
+   ${APP?'':`<div class="set"><span>Bildirishnomalar<small>Eslatmalarni yetkazish uchun</small></span><span class="tag ok">Ruxsat berilgan (namuna)</span></div>
+   <div class="set"><span>Taqvim<small>Tadbirlarni rejada koʻrsatish</small></span><span class="tag">Ulanmagan</span></div>`}</section>`}
+  ${APP?`<section class="glass card"><h2>Maxfiylik</h2><p class="muted">Barcha maʼlumotlaringiz faqat shu telefonda saqlanadi. Glassy Life hech qanday maʼlumotni internetga yubormaydi, reklama va analitika yoʻq.</p><div class="set" style="margin-top:10px"><span>Maxfiylik siyosati<small>Toʻliq matn</small></span><a class="btn" href="https://github.com/tohirxon02-lab/glassy-life/blob/main/PRIVACY.md">Ochish</a></div><div class="set"><span>Barcha maʼlumotlarni oʻchirish<small>Vazifalar, odatlar, tangalar va qaydlar butunlay oʻchadi</small></span><button class="btn" data-act="resetAsk" style="color:#fda4af">Oʻchirish</button></div></section>`:`<section class="glass card"><h2>Maxfiylik</h2>${tg('set.privacy.local','Maʼlumotlar faqat shu qurilmada','Bulutga sinxronlanmaydi')}${tg('set.privacy.analytics','Anonim statistikani yuborish','Ilovani yaxshilashga yordam beradi')}${tg('set.privacy.blur','Ilovalar roʻyxatida raqamlarni yashirish','Fonda turganda statistikani xiralashtirish')}<div class="set"><span>Namuna maʼlumotlarni tiklash<small>Namunaviy vazifalar, tangalar va qaydlarni qaytarish</small></span><button class="btn" data-act="resetAsk">Tiklash</button></div></section>`}
  </div></div>`};
 
 /* ---------- render ---------- */
 const NAV=[['home','Bosh sahifa','home'],['planner','Reja','plan'],['focus','Fokus','focus'],['reminders','Eslatmalar','bell'],['habits','Odatlar','flame'],['rewards','Mukofotlar','gift'],['workspace','Qaydlar','doc'],['stats','Raqamli farovonlik','stats'],['profile','Profil','user']];
-const BN=[['home','Bosh','home'],['planner','Reja','plan'],['focus','Fokus','focus'],['stats','Statistika','stats'],['profile','Profil','user']];
+const BN=[['home','Bosh','home'],['planner','Reja','plan'],['focus','Fokus','focus'],PWA?['habits','Odatlar','flame']:['stats','Statistika','stats'],['profile','Profil','user']];
 const TITLES={home:'Bosh sahifa',planner:'Kunlik reja',focus:'Fokus rejimi',reminders:'Eslatmalar',habits:'Odatlar',rewards:'Tangalar va mukofotlar',workspace:'Qaydlar',stats:'Raqamli farovonlik',profile:'Profil va sozlamalar'};
 function chrome(){
- $('#nav').innerHTML=NAV.map((n,i)=>`${i===7?'<div class="sep"></div>':''}<a href="#${n[0]}" class="${view===n[0]?'on':''}">${ic(n[2])}${n[1]}</a>`).join('');
- $('#bnav').innerHTML=BN.map(n=>`<a href="#${n[0]}" class="${view===n[0]||(n[0]==='profile'&&['reminders','habits','rewards','workspace'].includes(view))?'on':''}">${ic(n[2],22)}${n[1]}</a>`).join('');
+ $('#nav').innerHTML=NAV.filter(n=>!(PWA&&n[0]==='stats')).map((n,i)=>`${i===7?'<div class="sep"></div>':''}<a href="#${n[0]}" class="${view===n[0]?'on':''}">${ic(n[2])}${n[1]}</a>`).join('');
+ $('#bnav').innerHTML=BN.map(n=>`<a href="#${n[0]}" class="${view===n[0]||(n[0]==='profile'&&['reminders','rewards','workspace'].concat(PWA?[]:['habits']).includes(view))?'on':''}">${ic(n[2],22)}${n[1]}</a>`).join('');
  const L=level();$('#sidefoot').innerHTML=`<div class="row between"><b class="sm">${L.lv}-daraja</b><span class="row sm" style="gap:6px"><span class="coin" style="width:14px;height:14px"></span>${fmtN(S.coins)}</span></div><div style="margin:10px 0 6px">${meter(L.p)}</div><span class="dim sm">${L.need-L.cur} XP keyingi darajagacha</span>`;
  $('#coinchip').lastElementChild.textContent=fmtN(S.coins);$('#avatar').textContent=(S.set.name||'G')[0].toUpperCase();$('#ttl').textContent=TITLES[view];
 }
@@ -940,7 +943,7 @@ const A={
  qNote:()=>{close();location.hash='workspace';setTimeout(()=>A.newPage({dataset:{}}),50)},
  qFocus:()=>{close();location.hash='focus';setTimeout(()=>{if(!TM.run)tStart()},60)},
  close,
- resetAsk:()=>modal(`${head(NB?'Barcha maʼlumotlar oʻchirilsinmi?':'Namuna maʼlumotlar tiklansinmi?')}<p class="lead" style="margin-bottom:20px">${NB?'Vazifalar, odatlar, tangalar, eslatmalar va qaydlar butunlay oʻchadi. Buni qaytarib boʻlmaydi.':'Vazifalar, tangalar, odatlar va qaydlar namunaviy holatga qaytadi.'}</p><div class="row"><button class="btn lg" data-act="resetOk" style="flex:1;color:#fda4af">${NB?'Ha, oʻchirish':'Hammasini tiklash'}</button><button class="btn lg" data-act="close">Bekor qilish</button></div>`),
+ resetAsk:()=>modal(`${head(APP?'Barcha maʼlumotlar oʻchirilsinmi?':'Namuna maʼlumotlar tiklansinmi?')}<p class="lead" style="margin-bottom:20px">${APP?'Vazifalar, odatlar, tangalar, eslatmalar va qaydlar butunlay oʻchadi. Buni qaytarib boʻlmaydi.':'Vazifalar, tangalar, odatlar va qaydlar namunaviy holatga qaytadi.'}</p><div class="row"><button class="btn lg" data-act="resetOk" style="flex:1;color:#fda4af">${APP?'Ha, oʻchirish':'Hammasini tiklash'}</button><button class="btn lg" data-act="close">Bekor qilish</button></div>`),
  resetOk:()=>{S=fresh0();S.touched=true;save();U.wsPage='p1';close();applyAccent();setPreset();render()}
 };
 document.addEventListener('click',e=>{if(e.target===$('#modal')){close();return}const a=e.target.closest('[data-act]');if(!a||a.disabled)return;const f=A[a.dataset.act];if(f){e.preventDefault();f(a)}});
@@ -985,7 +988,11 @@ function clock(){const n=new Date();$$('[data-clock="time"]').forEach(e=>e.textC
 $('.fab').innerHTML=ic('plus',26);
 {const sk=$('.sky');for(let i=0;i<26;i++){const p=document.createElement('b');const z=1+Math.random()*2.6;p.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*22}s;animation-delay:${-Math.random()*30}s;opacity:${.25+Math.random()*.5}`;sk.appendChild(p)}}
 if(NB)loadReal();
-if(NB&&!S.onb&&!S.set.name)setTimeout(()=>modal(`<form data-form="onb"><div style="text-align:center;margin-bottom:18px"><span class="logo" style="display:inline-block;width:56px;height:56px;border-radius:18px"></span><h2 style="margin:14px 0 6px">Glassy Life'ga xush kelibsiz</h2><p class="muted">Vazifalar, fokus va odatlar bilan kuningizni boshqaring. Barcha maʼlumotlar faqat shu telefonda saqlanadi.</p></div><label class="f"><span>Sizga qanday murojaat qilaylik?</span><input name="name" maxlength="30" placeholder="Ismingiz"></label><button class="btn pri lg" style="width:100%">Boshlash</button></form>`),400);
+if(PWA){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const sa=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ let seen=false;try{seen=localStorage.getItem('gl-install-hint')==='1'}catch(e){}
+ if(ios&&!sa&&!seen)setTimeout(()=>{const b=document.createElement('div');b.className='glass ihint';b.innerHTML=`<div><b>Ilovani oʻrnating</b><p class="muted sm">Safari pastidagi <b>Ulashish</b> <span style="display:inline-flex;vertical-align:-3px;color:var(--acc)">${ic('share',16)}</span> tugmasini bosing → <b>“Bosh ekranga qoʻshish”</b>. Shunda Glassy Life ikonka bilan, toʻliq ekranda ochiladi.</p></div><button class="btn icon ghost" aria-label="Yopish">${ic('x')}</button>`;b.querySelector('button').onclick=()=>{b.remove();try{localStorage.setItem('gl-install-hint','1')}catch(e){}};document.body.appendChild(b)},1200)}
+if(APP&&!S.onb&&!S.set.name)setTimeout(()=>modal(`<form data-form="onb"><div style="text-align:center;margin-bottom:18px"><span class="logo" style="display:inline-block;width:56px;height:56px;border-radius:18px"></span><h2 style="margin:14px 0 6px">Glassy Life'ga xush kelibsiz</h2><p class="muted">Vazifalar, fokus va odatlar bilan kuningizni boshqaring. Barcha maʼlumotlar faqat shu telefonda saqlanadi.</p></div><label class="f"><span>Sizga qanday murojaat qilaylik?</span><input name="name" maxlength="30" placeholder="Ismingiz"></label><button class="btn pri lg" style="width:100%">Boshlash</button></form>`),400);
 applyAccent();setPreset();window.addEventListener('hashchange',route);route();clock();setInterval(clock,20000);
 }
 </script>
